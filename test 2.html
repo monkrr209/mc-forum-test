@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Minecraft Feedback Forum</title>
+  <style>
+    body {
+      font-family: 'Courier New', Courier, monospace;
+      background-color: #2e2e2e;
+      color: #f0f0f0;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background-color: #4CAF50;
+      padding: 20px;
+      text-align: center;
+      font-size: 2em;
+      color: white;
+    }
+    .container {
+      padding: 20px;
+      max-width: 800px;
+      margin: auto;
+    }
+    .login-form, .feedback-form {
+      background-color: #3a3a3a;
+      padding: 20px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+    }
+    input, textarea {
+      width: 100%;
+      padding: 10px;
+      margin-top: 10px;
+      border: none;
+      border-radius: 4px;
+    }
+    button {
+      margin-top: 15px;
+      padding: 10px 20px;
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .feedback-list {
+      margin-top: 30px;
+    }
+    .feedback-item {
+      background-color: #444;
+      padding: 15px;
+      margin-bottom: 10px;
+      border-radius: 6px;
+    }
+    #welcome {
+      font-size: 1.2em;
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    Minecraft Feedback Forum 🧱
+  </header>
+
+  <div class="container">
+    <div class="login-form" id="loginForm">
+      <h2>Login</h2>
+      <input type="text" id="loginUsername" placeholder="Enter your username" required>
+      <button onclick="login()">Login</button>
+    </div>
+
+    <div id="welcome" style="display:none;"></div>
+
+    <div class="feedback-form" id="feedbackSection" style="display:none;">
+      <h2>Leave Your Feedback</h2>
+      <form id="feedbackForm">
+        <textarea id="feedback" rows="5" placeholder="Share your thoughts..." required></textarea>
+        <button type="submit">Submit Feedback</button>
+      </form>
+    </div>
+
+    <div class="feedback-list" id="feedbackList">
+      <h2>Community Feedback</h2>
+      <!-- Feedback items will appear here -->
+    </div>
+  </div>
+
+  <script>
+    let currentUser = '';
+
+    function login() {
+      const username = document.getElementById('loginUsername').value.trim();
+      if (username) {
+        currentUser = username;
+        document.getElementById('loginForm').style.display = 'none';
+        document.getElementById('welcome').style.display = 'block';
+        document.getElementById('welcome').innerText = `Welcome, ${currentUser}!`;
+        document.getElementById('feedbackSection').style.display = 'block';
+      }
+    }
+
+    const form = document.getElementById('feedbackForm');
+    const feedbackList = document.getElementById('feedbackList');
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+      const feedback = document.getElementById('feedback').value;
+
+      const feedbackItem = document.createElement('div');
+      feedbackItem.className = 'feedback-item';
+      feedbackItem.innerHTML = `<strong>${currentUser}</strong><p>${feedback}</p>`;
+
+      feedbackList.appendChild(feedbackItem);
+      form.reset();
+    });
+  </script>
+
+</body>
+</html>
